@@ -252,7 +252,7 @@ main{padding:48px 0 59px;min-height:calc(100vh - 135px)}.appear{animation:appear
     }
     game.balance-=price.total;
     show('play',false);
-    document.querySelector('[data-action="next"]').focus();
+    document.querySelector('[data-action="next"]').focus({preventScroll:true});
     announceBalance();
   }
 
@@ -319,6 +319,7 @@ main{padding:48px 0 59px;min-height:calc(100vh - 135px)}.appear{animation:appear
     screen=next;
     const views={start:startView,profiles:profileView,event:eventView,play:playView,result:resultView};
     app.innerHTML=views[next]();
+    if (!focus) app.querySelectorAll('.appear').forEach(el=>el.classList.remove('appear'));
     updateBudget();
     if (focus) {
       window.scrollTo(0,0);
