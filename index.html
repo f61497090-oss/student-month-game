@@ -197,7 +197,7 @@ main{padding:48px 0 59px;min-height:calc(100vh - 135px)}.appear{animation:appear
     const title = event ? event.title : 'Месяц начинается';
     const desc = event ? event.desc : 'Выбери пять покупок. Их состав и количество станут твоей стартовой корзиной: в конце мы сравним её цены, не меняя набор.';
     const detail = event ? event.detail : (p.housing ? `После оплаты жилья у тебя ${rub(game.balance)} на месяц.` : `Жильё оплачивает семья. На месяц у тебя ${rub(game.balance)}.`);
-    return `<section class="run appear">${weeks()}<article class="event-card"><span class="eyebrow">${event?'Событие недели':'Перед первой покупкой'}</span><div class="event-title">${tile(event?event.icon:'calendar',event?'peach':'')}<h1 tabindex="-1">${title}</h1></div><p class="lead">${desc}</p><div class="event-detail${event && event.delta<0?' loss':''}">${detail}</div>${button(event?'К решениям':'К первой покупке','play')}<p class="event-meta">Ценовой срез: ${WEEKS[game.week].toLowerCase()} · игровой бюджет остаётся месячным.</p></article></section>`;
+    return `<section class="run appear">${weeks()}<article class="event-card"><span class="eyebrow">${event?'Событие недели':'Перед первой покупкой'}</span><div class="event-title">${tile(event?event.icon:'calendar',event?'peach':'')}<h1 tabindex="-1">${title}</h1></div><p class="lead">${desc}</p><div class="event-detail${event && event.delta<0?' loss':''}">${detail}</div>${button(event?'К решениям':'К первой покупке','play')}<p class="event-meta">Ценовой срез: ${WEEKS[game.week].toLowerCase()} · игровой бюджет остаётся месячным.</p></article><button class="text-button" type="button" data-action="change-hero">${icon('back')} Сменить героя</button></section>`;
   }
 
   function optionPrice(option,category,optionIndex,week,event) {
@@ -216,7 +216,7 @@ main{padding:48px 0 59px;min-height:calc(100vh - 135px)}.appear{animation:appear
       const chosenThis=chosen && chosen.option===i;
       const description=price.selling ? `${opt.qty>1?`${opt.qty} `:''}${opt.unit} · ${rub(price.selling)} за ед.` : opt.unit;
       return `<button type="button" class="option${chosenThis?' selected':''}" data-option="${i}"><span><span class="option-title">${opt.title}</span><span class="option-sub">${description}</span></span><span class="option-price">${price.selling!==price.standard?`<del>${rub(price.full)}</del>`:''}${price.total?rub(price.total):'Бесплатно'}</span></button>`;
-    }).join('')}</div>${chosen?`<div class="feedback${game.balance<0?' loss':''}"><strong>${rub(Math.abs(game.balance))} ${game.balance<0?'не хватает':'осталось'}.</strong> ${cat.options[chosen.option].tip}</div><div class="next">${button(isLast?(game.week===3?'Посмотреть итоги':'К следующей неделе'):'Следующее решение','next')}</div>`:''}</article><p class="lower-info">${WEEKS[game.week]} · условные цены для игры, не для планирования покупок.</p></section>`;
+    }).join('')}</div>${chosen?`<div class="feedback${game.balance<0?' loss':''}"><strong>${rub(Math.abs(game.balance))} ${game.balance<0?'не хватает':'осталось'}.</strong> ${cat.options[chosen.option].tip}</div><div class="next">${button(isLast?(game.week===3?'Посмотреть итоги':'К следующей неделе'):'Следующее решение','next')}</div>`:''}</article><p class="lower-info">${WEEKS[game.week]} · условные цены для игры, не для планирования покупок.</p><button class="text-button" type="button" data-action="change-hero">${icon('back')} Сменить героя</button></section>`;
   }
 
   function advance() {
@@ -334,6 +334,7 @@ main{padding:48px 0 59px;min-height:calc(100vh - 135px)}.appear{animation:appear
     if (control.hasAttribute('data-profile') && screen==='profiles') {newGame(PROFILES[Number(control.dataset.profile)]);return;}
     if (control.hasAttribute('data-option') && screen==='play') {choose(Number(control.dataset.option));return;}
     if (control.dataset.action==='profiles') {game=null;show('profiles');}
+    if (control.dataset.action==='change-hero' && confirm('Вернуться к выбору героя? Текущая игра начнётся заново.')) {game=null;show('profiles');}
     if (control.dataset.action==='home') {game=null;show('start');}
     if (control.dataset.action==='play' && screen==='event') show('play');
     if (control.dataset.action==='next' && screen==='play') advance();
